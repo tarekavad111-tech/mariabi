@@ -4,110 +4,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيد ميلاد ماريا ❤️</title>
+<title>عيد ميلاد ماريا</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:linear-gradient(135deg,#fff0f5,#fce0f0);
- color:#71344f;font-family:Arial,sans-serif;text-align:center;
- padding:20px;
+* {
+  box-sizing: border-box;
 }
-h1{color:#d64d88}
-.card{
- background:#fff;border-radius:22px;padding:22px;
- margin:18px auto;max-width:450px;
- box-shadow:0 5px 20px #e6a6c655;
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Tahoma, Arial, sans-serif;
+  text-align: center;
 }
-button{
- border:0;border-radius:30px;padding:13px 22px;
- background:#e76ba0;color:white;font-size:17px;
- margin:8px;cursor:pointer;
+
+:root {
+  --gold: #d6ad55;
+  --lightgold: #f5df9b;
 }
-#timer{font-size:22px;font-weight:bold;color:#c43f7b}
-#result{margin-top:15px;line-height:2}
-.hidden{display:none}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 28px 16px 45px;
+}
+
+.page.active {
+  display: block;
+}
+
+h1, h2, h3 {
+  color: var(--lightgold);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 28px auto;
+  max-width: 450px;
+}
+
+.time-box {
+  background: #17130b;
+  border: 1px solid var(--gold);
+  border-radius: 13px;
+  padding: 15px 10px;
+  min-width: 75px;
+}
+
+.time-box strong {
+  display: block;
+  color: var(--lightgold);
+  font-size: 27px;
+}
+
+.time-box span {
+  color: #c5b78f;
+  font-size: 12px;
+}
+
+button {
+  background: linear-gradient(135deg, #f5df9b, #b8892f);
+  color: #15100a;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.menu {
+  max-width: 430px;
+  margin: 25px auto;
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  background: #15120c;
+  color: var(--lightgold);
+  border: 1px solid var(--gold);
+}
+
+.card {
+  max-width: 460px;
+  margin: 22px auto;
+  padding: 24px 17px;
+  background: #12100c;
+  border: 1px solid #9e792e;
+  border-radius: 18px;
+  box-shadow: 0 0 20px #a77b2520;
+}
+
+.back {
+  background: transparent;
+  color: var(--lightgold);
+  border: 1px solid var(--gold);
+}
+
+.prediction {
+  color: var(--lightgold);
+  font-size: 20px;
+  line-height: 2;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  margin: 25px auto;
+  border: 7px solid var(--gold);
+  background: conic-gradient(
+    #d6ad55 0deg 45deg,
+    #211a0d 45deg 90deg,
+    #d6ad55 90deg 135deg,
+    #211a0d 135deg 180deg,
+    #d6ad55 180deg 225deg,
+    #211a0d 225deg 270deg,
+    #d6ad55 270deg 315deg,
+    #211a0d 315deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 3s cubic-bezier(.15,.7,.2,1);
+}
+
+.wheel span {
+  background: #080808;
+  color: var(--lightgold);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.challenge {
+  color: var(--lightgold);
+  font-size: 19px;
+  line-height: 1.9;
+  min-height: 65px;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.photos img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  border-radius: 13px;
+  background: #17130b;
+}
+
+.certificate {
+  border: 4px double var(--gold);
+  padding: 25px 15px;
+  background: radial-gradient(#211a0d, #0b0a08);
+  border-radius: 12px;
+  line-height: 2.2;
+}
+
+.certificate h2 {
+  font-size: 27px;
+}
+
+.traits {
+  color: var(--lightgold);
+  font-size: 18px;
+}
+
+.small {
+  color: #b8aa87;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #certificate, #certificate * {
+    visibility: visible;
+  }
+  #certificate {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    color: black;
+  }
+  #certificate h2, #certificate .traits {
+    color: #725014;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<h1>🎂 عيد ميلاد ماريا 🎂</h1>
-<p>كل سنة وإنتِ بخير يا أحلى ماريا ❤️</p>
+<!-- الصفحة الرئيسية -->
+<section id="home" class="page active">
+  <div style="margin-top:45px">
+    <div style="font-size:45px">👑</div>
+    <h1>باقي على ميلاد الأميرة ماريا</h1>
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">0</strong>
+        <span>يوم</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">0</strong>
+        <span>ساعة</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">0</strong>
+        <span>دقيقة</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">0</strong>
+        <span>ثانية</span>
+      </div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>باقي لعيد ميلادك 🎉</h2>
-<div id="timer"></div>
-</div>
+  <div class="menu">
+    <button onclick="showPage('funny')">لا تكبسي هون 😂</button>
+    <button onclick="showPage('crystal')">🔮 كرة التنبؤات</button>
+    <button onclick="showPage('wheel')">🎡 عجلة التحديات</button>
+    <button onclick="showPage('certificatePage')">👑 شهادة الأميرة</button>
+  </div>
+  <p class="small">صُنعت خصيصاً للأميرة ماريا ✨</p>
+</section>
 
-<div class="card">
-<h2>🚫 لا تكبسي هون</h2>
-<button onclick="document.getElementById('ugly').classList.toggle('hidden')">
-لا تكبسي هون
-</button>
-<div id="ugly" class="hidden">
-<h2>ههههه قلنا لا تكبسي 😂</h2>
-<p>مقلب يا ماريا 🤣</p>
-</div>
-</div>
+<!-- صفحة الصور المضحكة -->
+<section id="funny" class="page">
+  <h1>😂 مفاجأة الأميرة</h1>
+  <p class="gold">قلنالك لا تكبسي هون!</p>
 
-<div class="card">
-<h2>🎡 عجلة الحظ</h2>
-<button onclick="spin()">لفّي العجلة</button>
-<div id="wheel">جاهزة للمفاجأة؟</div>
-</div>
+  <div class="photos">
+    <img src="funny1.jpg" alt="صورة مضحكة 1">
+    <img src="funny2.jpg" alt="صورة مضحكة 2">
+    <img src="funny3.jpg" alt="صورة مضحكة 3">
+    <img src="funny4.jpg" alt="صورة مضحكة 4">
+  </div>
 
-<div class="card">
-<h2>🔮 تنبؤات المستقبل</h2>
-<button onclick="fortune()">اكشفي مستقبلك</button>
-<div id="future"></div>
-</div>
+  <p class="small">لسا في صور تانية بالطريق 😂</p>
+  <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
 
-<div class="card">
-<h2>🏆 شهادة ماريا الرسمية</h2>
-<button onclick="document.getElementById('certificate').classList.toggle('hidden')">
-افتحي شهادتك
-</button>
-<div id="certificate" class="hidden">
-<h2>شهادة ملكة الدراما 👑</h2>
-<p>تُمنح إلى ماريا تقديراً لتميزها بالدلَع والمشاكسات 😂❤️</p>
-</div>
-</div>
+<!-- صفحة كرة التنبؤات -->
+<section id="crystal" class="page">
+  <h1>🔮 كرة التنبؤات</h1>
+  <div style="font-size:65px;margin:20px">🔮</div>
+
+  <div class="card">
+    <div class="prediction" id="prediction">
+      اضغطي على الزر لتعرفي شو مخبّيلك المستقبل ❤️
+    </div>
+    <button onclick="newPrediction()">اكشفي التنبؤ ✨</button>
+  </div>
+
+  <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
+
+<!-- صفحة عجلة التحديات -->
+<section id="wheel" class="page">
+  <h1>🎡 عجلة التحديات</h1>
+  <p class="gold">يا ترى شو التحدي هالمرة؟</p>
+
+  <div class="wheel" id="wheelCircle">
+    <span>لفّي!</span>
+  </div>
+
+  <div class="card">
+    <div class="challenge" id="challenge">
+      اضغطي وخلّي الحظ يختارلك تحدي ❤️
+    </div>
+    <button id="spinButton" onclick="spinWheel()">دوّري العجلة</button>
+  </div>
+
+  <p class="small">كل التحديات اختيارية، فيكي تعيدي اللفة بأي وقت.</p>
+  <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
+
+<!-- صفحة الشهادة -->
+<section id="certificatePage" class="page">
+  <h1>👑 شهادة ملكية رسمية</h1>
+
+  <div class="card certificate" id="certificate">
+    <div style="font-size:45px">👑</div>
+    <h2>شهادة الأميرة ماريا</h2>
+    <p>تُمنح هذه الشهادة بكل فخر واعتزاز إلى:</p>
+    <h2>الأميرة ماريا ✨</h2>
+    <p>باعتبارها حاصلة على الألقاب الملكية التالية:</p>
+
+    <div class="traits">
+      💛 دلوعة المملكة<br>
+      ✨ حلوة كتير<br>
+      👑 قصيرة تؤبرني<br>
+      🌸 صاحبة أحلى ريحة<br>
+      🏆 شطورة ومميزة<br>
+      😂 نكدية المملكة الرسمية
+    </div>
+
+    <p>وبناءً عليه، يُمنع سحب لقب الأميرة منها مهما حصل!</p>
+    <p class="gold">مع أطيب التهاني للأميرة ماريا ❤️</p>
+    <div style="font-size:30px">♛</div>
+  </div>
+
+  <button onclick="window.print()">احفظي الشهادة</button>
+  <br>
+  <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
+</section>
 
 <script>
-function updateTimer(){
- const now=new Date();
- let year=now.getFullYear();
- let target=new Date(year,0,6);
- if(now>=target)target=new Date(year+1,0,6);
- let diff=target-now;
- let d=Math.floor(diff/86400000);
- let h=Math.floor(diff%86400000/3600000);
- let m=Math.floor(diff%3600000/60000);
- let s=Math.floor(diff%60000/1000);
- document.getElementById("timer").textContent=
- d+" يوم | "+h+" ساعة | "+m+" دقيقة | "+s+" ثانية";
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
 }
-setInterval(updateTimer,1000);updateTimer();
 
-const challenges=[
-"ابعتي إيموجي بيعبر عن مزاجك 😂",
-"احكي نكتة لطارق!",
-"اختاري لقب جديد لنفسك 👑",
-"قولي كلمة حلوة لطارق ❤️"
-];
-function spin(){
- document.getElementById("wheel").textContent=
- challenges[Math.floor(Math.random()*challenges.length)];
+// العد التنازلي إلى 6 يناير 2027
+function updateCountdown() {
+  const birthday = new Date(2027, 0, 6, 0, 0, 0);
+  const now = new Date();
+  let difference = birthday - now;
+
+  if (difference < 0) difference = 0;
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+  document.getElementById('seconds').textContent = seconds;
 }
-const predictions=[
-"مستقبلك مليان مفاجآت حلوة ❤️",
-"رح تضحكي كتير بالفترة الجاية 😂",
-"في مفاجأة ناطرتك من طارق 🎁",
-"رح يكون عندك يوم ما بتنسيه أبداً ✨"
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// التنبؤات الرومنسية
+const predictions = [
+  "في رسالة حلوة ناطرتك من طارق ❤️",
+  "في ذكرى جديدة رح تصير من أجمل ذكرياتكن.",
+  "قريباً رح تسمعي كلمة بتفرّح قلبك.",
+  "في ضحكة طويلة ناطرتكن سوا.",
+  "طارق عنده كلام حلو كتير إلك.",
+  "الأيام الجاية مخبّاية إلكن لحظات دافئة.",
+  "في مفاجأة صغيرة رح ترسم البسمة على وجهك.",
+  "رح تضلّي صاحبة لقب الأميرة عند طارق 👑",
+  "ذكرى حلوة رح ترجع على بالكن وتضحّكن.",
+  "في يوم رح تتذكريه وتبتسمي من قلبك.",
+  "رسالة بسيطة ممكن تغيّر مزاج يومك للأحلى.",
+  "في حكايات حلوة لسا ما انكتبت بيناتكن.",
+  "قلبك رح يفرح بكلمة منتظرتها.",
+  "رح تكتشفي قديش التفاصيل الصغيرة بتعني كتير.",
+  "ابتسامتك رح تكون أحلى خبر بهاليوم."
 ];
-function fortune(){
- document.getElementById("future").textContent=
- predictions[Math.floor(Math.random()*predictions.length)];
+
+function newPrediction() {
+  const result = predictions[Math.floor(Math.random() * predictions.length)];
+  document.getElementById('prediction').textContent = result;
+}
+
+// تحديات العجلة
+const challenges = [
+  "ابعتي لطارق فويس فيه كلمة حلوة ❤️",
+  "ابعتي لطارق رسالة رومنسية من عندك.",
+  "قولي لطارق شو أكتر صفة بتحبيها فيه.",
+  "ابعتي إيموجي بوسة لطارق 😘",
+  "احكي لطارق عن ذكرى حلوة بيناتكن.",
+  "اختاري أغنية بتذكّرك بطارق وابعتي اسمها.",
+  "قولي لطارق كلمة ما بتقوليلها كل يوم.",
+  "ابعتي لطارق صورة لشي بيذكّرك فيه.",
+  "اكتبي لطارق جملة من خمس كلمات عن شعورك.",
+  "فاجئي طارق برسالة صباح أو مساء حلوة.",
+  "احكي لطارق شو الشي اللي بيضحّكك معه.",
+  "ابعتي تسجيل صوتي بتضحكي فيه."
+];
+
+let spinning = false;
+let rotation = 0;
+
+function spinWheel() {
+  if (spinning) return;
+
+  spinning = true;
+  const button = document.getElementById('spinButton');
+  const wheel = document.getElementById('wheelCircle');
+
+  button.disabled = true;
+  document.getElementById('challenge').textContent = "العجلة عم تختارلك... ✨";
+
+  rotation += 1440 + Math.floor(Math.random() * 360);
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    const result = challenges[Math.floor(Math.random() * challenges.length)];
+    document.getElementById('challenge').textContent = result;
+    button.disabled = false;
+    spinning = false;
+  }, 3000);
 }
 </script>
+
 </body>
 </html>
