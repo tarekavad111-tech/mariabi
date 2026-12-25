@@ -4,11 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيد ميلاد ماريا</title>
+<title>عيد ميلاد الأميرة ماريا</title>
 
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --gold: #d6ad55;
+  --lightgold: #f5df9b;
 }
 
 body {
@@ -19,28 +22,15 @@ body {
   text-align: center;
 }
 
-:root {
-  --gold: #d6ad55;
-  --lightgold: #f5df9b;
-}
-
 .page {
   display: none;
   min-height: 100vh;
   padding: 28px 16px 45px;
 }
 
-.page.active {
-  display: block;
-}
+.page.active { display: block; }
 
-h1, h2, h3 {
-  color: var(--lightgold);
-}
-
-.gold {
-  color: var(--gold);
-}
+h1, h2, h3 { color: var(--lightgold); }
 
 .countdown {
   display: flex;
@@ -82,8 +72,9 @@ button {
   margin: 8px;
 }
 
-button:active {
-  transform: scale(.97);
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 .menu {
@@ -193,9 +184,7 @@ button:active {
   line-height: 2.2;
 }
 
-.certificate h2 {
-  font-size: 27px;
-}
+.certificate h2 { font-size: 27px; }
 
 .traits {
   color: var(--lightgold);
@@ -209,16 +198,9 @@ button:active {
 }
 
 @media print {
-  body {
-    background: white;
-    color: black;
-  }
-  body * {
-    visibility: hidden;
-  }
-  #certificate, #certificate * {
-    visibility: visible;
-  }
+  body { background: white; color: black; }
+  body * { visibility: hidden; }
+  #certificate, #certificate * { visibility: visible; }
   #certificate {
     position: absolute;
     top: 0;
@@ -240,6 +222,7 @@ button:active {
   <div style="margin-top:45px">
     <div style="font-size:45px">👑</div>
     <h1>باقي على ميلاد الأميرة ماريا</h1>
+
     <div class="countdown">
       <div class="time-box">
         <strong id="days">0</strong>
@@ -266,22 +249,23 @@ button:active {
     <button onclick="showPage('wheel')">🎡 عجلة التحديات</button>
     <button onclick="showPage('certificatePage')">👑 شهادة الأميرة</button>
   </div>
+
   <p class="small">صُنعت خصيصاً للأميرة ماريا ✨</p>
 </section>
 
-<!-- صفحة الصور المضحكة -->
+<!-- صفحة صور ماريا -->
 <section id="funny" class="page">
   <h1>😂 مفاجأة الأميرة</h1>
   <p class="gold">قلنالك لا تكبسي هون!</p>
 
   <div class="photos">
-    <img src="funny1.jpg" alt="صورة مضحكة 1">
-    <img src="funny2.jpg" alt="صورة مضحكة 2">
-    <img src="funny3.jpg" alt="صورة مضحكة 3">
-    <img src="funny4.jpg" alt="صورة مضحكة 4">
+    <img src="IMG_0120.jpeg" alt="ماريا 1">
+    <img src="IMG_0153.png" alt="ماريا 2">
+    <img src="IMG_0159.jpeg" alt="ماريا 3">
+    <img src="IMG_0163.jpeg" alt="ماريا 4">
   </div>
 
-  <p class="small">لسا في صور تانية بالطريق 😂</p>
+  <p class="small">الأميرة انكشفت 😂</p>
   <button class="back" onclick="showPage('home')">رجوع للرئيسية</button>
 </section>
 
@@ -355,6 +339,7 @@ function showPage(id) {
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
   });
+
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
@@ -377,6 +362,7 @@ function updateCountdown() {
   document.getElementById('minutes').textContent = minutes;
   document.getElementById('seconds').textContent = seconds;
 }
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
@@ -400,7 +386,10 @@ const predictions = [
 ];
 
 function newPrediction() {
-  const result = predictions[Math.floor(Math.random() * predictions.length)];
+  const result = predictions[
+    Math.floor(Math.random() * predictions.length)
+  ];
+
   document.getElementById('prediction').textContent = result;
 }
 
@@ -427,17 +416,22 @@ function spinWheel() {
   if (spinning) return;
 
   spinning = true;
+
   const button = document.getElementById('spinButton');
   const wheel = document.getElementById('wheelCircle');
 
   button.disabled = true;
-  document.getElementById('challenge').textContent = "العجلة عم تختارلك... ✨";
+  document.getElementById('challenge').textContent =
+    "العجلة عم تختارلك... ✨";
 
   rotation += 1440 + Math.floor(Math.random() * 360);
   wheel.style.transform = `rotate(${rotation}deg)`;
 
   setTimeout(() => {
-    const result = challenges[Math.floor(Math.random() * challenges.length)];
+    const result = challenges[
+      Math.floor(Math.random() * challenges.length)
+    ];
+
     document.getElementById('challenge').textContent = result;
     button.disabled = false;
     spinning = false;
